@@ -1,0 +1,78 @@
+services:
+  db:
+    image: postgres:16
+    container_name: odoo_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data
+
+  odoo-init:
+    image: odoo:18.0
+    container_name: odoo_init
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    volumes:
+      - ./config:/etc/odoo
+      - ./addons:/mnt/extra-addons
+      - odoo-web-data:/var/lib/odoo
+    command:
+      [
+        "odoo",
+        "-c",
+        "/etc/odoo/odoo.conf",
+        "-d",
+        "italian_bistro",
+        "-i",
+        "point_of_sale,pos_restaurant,italian_restaurant_waitlist",
+        "--without-demo=all",
+        "--stop-after-init"
+      ]
+    restart: "no"
+
+  odoo:
+    image: odoo:18.0
+    container_name: odoo_web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      odoo-init:
+        condition: service_completed_successfully
+    ports:
+      - "8069:8069"
+    environment:
+      HOST: db
+      USER: odoo
+      PASSWORD: odoo
+    volumes:
+      - ./config:/etc/odoo
+      - ./addons:/mnt/extra-addons
+      - odoo-web-data:/var/lib/odoo
+    command:
+      [
+        "odoo",
+        "-c",
+        "/etc/odoo/odoo.conf",
+        "-d",
+        "italian_bistro",
+        "--db-filter=^italian_bistro$"
+      ]
+
+volumes:
+  odoo-db-data:
+  odoo-web-data:

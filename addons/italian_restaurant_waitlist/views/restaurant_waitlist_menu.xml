@@ -1,0 +1,16 @@
+<odoo>
+    <menuitem
+        id="menu_trattoria_toscana_root"
+        name="Trattoria Toscana"
+        parent="point_of_sale.menu_point_root"
+        sequence="15"
+    />
+
+    <menuitem
+        id="menu_trattoria_waitlist"
+        name="Lista de espera"
+        parent="menu_trattoria_toscana_root"
+        action="action_restaurant_waitlist"
+        sequence="10"
+    />
+</odoo>
