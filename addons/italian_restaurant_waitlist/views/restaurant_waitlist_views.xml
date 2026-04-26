@@ -32,12 +32,11 @@
                 <filter string="Llamados" name="filter_called" domain="[('status', '=', 'called')]"/>
                 <filter string="Ubicados" name="filter_seated" domain="[('status', '=', 'seated')]"/>
                 <filter string="Retrasados" name="filter_delayed" domain="[('is_delayed', '=', True)]"/>
-                <group expand="0" string="Agrupar por">
-                    <filter string="Responsable" name="group_by_assigned" context="{'group_by': 'assigned_user_id'}"/>
-                    <filter string="Zona" name="group_by_area" context="{'group_by': 'preferred_area'}"/>
-                    <filter string="Ocasión" name="group_by_occasion" context="{'group_by': 'occasion'}"/>
-                    <filter string="Estado" name="group_by_status" context="{'group_by': 'status'}"/>
-                </group>
+                <separator/>
+                <filter string="Agrupar por responsable" name="group_by_assigned" context="{'group_by': 'assigned_user_id'}"/>
+                <filter string="Agrupar por zona" name="group_by_area" context="{'group_by': 'preferred_area'}"/>
+                <filter string="Agrupar por ocasion" name="group_by_occasion" context="{'group_by': 'occasion'}"/>
+                <filter string="Agrupar por estado" name="group_by_status" context="{'group_by': 'status'}"/>
             </search>
         </field>
     </record>

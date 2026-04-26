@@ -1,9 +1,10 @@
 from pathlib import Path
+import sys
 import textwrap
 
 
-SOURCE = Path("docs/technical_report.md")
-TARGET = Path("docs/technical_report.pdf")
+DEFAULT_SOURCE = Path("docs/technical_report.md")
+DEFAULT_TARGET = Path("docs/technical_report.pdf")
 
 PAGE_WIDTH = 595
 PAGE_HEIGHT = 842
@@ -157,12 +158,14 @@ def build_pdf(pages: list[list[str]]) -> bytes:
 
 
 def main() -> None:
-    text = SOURCE.read_text(encoding="utf-8")
+    source = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_SOURCE
+    target = Path(sys.argv[2]) if len(sys.argv) > 2 else DEFAULT_TARGET
+    text = source.read_text(encoding="utf-8")
     lines = build_lines(text)
     pages = paginate(lines)
-    TARGET.parent.mkdir(parents=True, exist_ok=True)
-    TARGET.write_bytes(build_pdf(pages))
-    print(f"PDF generado en {TARGET}")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(build_pdf(pages))
+    print(f"PDF generado en {target}")
 
 
 if __name__ == "__main__":

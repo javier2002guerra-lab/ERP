@@ -1,7 +1,7 @@
 {
     "name": "Italian Restaurant Waitlist",
     "summary": "Lista de espera operativa para una trattoria en Odoo Restaurant",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "category": "Point of Sale",
     "author": "OpenAI Codex",
     "website": "https://github.com",

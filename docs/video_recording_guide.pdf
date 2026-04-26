@@ -1,0 +1,248 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Length 3272 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 795 Tm (GUION Y PASO A PASO PARA GRABAR EL VIDEO) Tj
+1 0 0 1 54 780 Tm () Tj
+1 0 0 1 54 765 Tm (1. Objetivo del video) Tj
+1 0 0 1 54 750 Tm () Tj
+1 0 0 1 54 735 Tm (En este video debo demostrar que realice una instalacion local de Odoo con Docker y) Tj
+1 0 0 1 54 720 Tm (Docker Compose, que el sistema funciona correctamente, y que implemente una) Tj
+1 0 0 1 54 705 Tm (personalizacion funcional real para un restaurante italiano.) Tj
+1 0 0 1 54 690 Tm () Tj
+1 0 0 1 54 675 Tm (2. Resumen corto para leer al inicio) Tj
+1 0 0 1 54 660 Tm () Tj
+1 0 0 1 54 645 Tm (Hola, mi nombre es Javier Guerra. En esta demostracion presento una implementacion local) Tj
+1 0 0 1 54 630 Tm (de Odoo 19 Community utilizando Docker y Docker Compose. La solucion incluye una base de) Tj
+1 0 0 1 54 615 Tm (datos PostgreSQL, un contenedor de inicializacion, un contenedor de ajuste final y un) Tj
+1 0 0 1 54 600 Tm (contenedor principal web.) Tj
+1 0 0 1 54 585 Tm () Tj
+1 0 0 1 54 570 Tm (Sobre esta instalacion implemente una personalizacion funcional para un restaurante) Tj
+1 0 0 1 54 555 Tm (italiano llamado Trattoria Toscana. La mejora principal consiste en una lista de espera) Tj
+1 0 0 1 54 540 Tm (operativa dentro del modulo de restaurante, junto con un Salon Principal visual y un) Tj
+1 0 0 1 54 525 Tm (Patio configurados en el Punto de Venta.) Tj
+1 0 0 1 54 510 Tm () Tj
+1 0 0 1 54 495 Tm (Con esta practica demuestro que puedo instalar y ejecutar un ERP real, utilizar) Tj
+1 0 0 1 54 480 Tm (contenedores para levantar una aplicacion empresarial, comprender la estructura general) Tj
+1 0 0 1 54 465 Tm (de Odoo, modificar un modulo con una extension propia y documentar tecnicamente el) Tj
+1 0 0 1 54 450 Tm (proceso realizado.) Tj
+1 0 0 1 54 435 Tm () Tj
+1 0 0 1 54 420 Tm (3. Checklist de requisitos que debo cubrir en el video) Tj
+1 0 0 1 54 405 Tm () Tj
+1 0 0 1 54 390 Tm (- Mostrar que Odoo esta instalado localmente con Docker.) Tj
+1 0 0 1 54 375 Tm (- Mostrar el archivo `docker-compose.yml`.) Tj
+1 0 0 1 54 360 Tm (- Mostrar que los servicios levantan correctamente.) Tj
+1 0 0 1 54 345 Tm (- Mostrar que Odoo funciona en `http://localhost:8069`.) Tj
+1 0 0 1 54 330 Tm (- Mostrar la personalizacion funcional del modulo.) Tj
+1 0 0 1 54 315 Tm (- Mostrar el usuario `Maintre` y el acceso al sistema.) Tj
+1 0 0 1 54 300 Tm (- Mostrar el PoS del restaurante con `Salon Principal` y `Patio`.) Tj
+1 0 0 1 54 285 Tm (- Mostrar la lista de espera italiana.) Tj
+1 0 0 1 54 270 Tm (- Mostrar el README y la documentacion tecnica.) Tj
+1 0 0 1 54 255 Tm (- Mostrar el repositorio publico de GitHub.) Tj
+1 0 0 1 54 240 Tm () Tj
+1 0 0 1 54 225 Tm (4. Paso a paso exacto para grabar) Tj
+1 0 0 1 54 210 Tm () Tj
+1 0 0 1 54 195 Tm (### Parte A. Presentacion del repositorio) Tj
+1 0 0 1 54 180 Tm () Tj
+1 0 0 1 54 165 Tm (1. Abre el repositorio local en el explorador o en VS Code.) Tj
+1 0 0 1 54 150 Tm (2. Muestra estos archivos:) Tj
+1 0 0 1 54 135 Tm (   - `docker-compose.yml`) Tj
+1 0 0 1 54 120 Tm (   - `README.md`) Tj
+1 0 0 1 54 105 Tm (   - `addons/italian_restaurant_waitlist`) Tj
+1 0 0 1 54 90 Tm (   - `docs/technical_report.pdf`) Tj
+1 0 0 1 54 75 Tm (3. Di:) Tj
+1 0 0 1 54 60 Tm (   - "Aqui se encuentra el compose de Odoo 19 con PostgreSQL 15.") Tj
+ET
+endstream
+endobj
+3 0 obj
+<< /Type /Page /Parent 10 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 2 0 R >>
+endobj
+4 0 obj
+<< /Length 2475 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 795 Tm (   - "Aqui esta el addon personalizado del restaurante italiano.") Tj
+1 0 0 1 54 780 Tm (   - "Aqui esta la documentacion tecnica solicitada.") Tj
+1 0 0 1 54 765 Tm () Tj
+1 0 0 1 54 750 Tm (### Parte B. Mostrar la arquitectura local) Tj
+1 0 0 1 54 735 Tm () Tj
+1 0 0 1 54 720 Tm (1. Abre una terminal en la raiz del proyecto.) Tj
+1 0 0 1 54 705 Tm (2. Ejecuta:) Tj
+1 0 0 1 54 690 Tm () Tj
+1 0 0 1 54 675 Tm (```powershell) Tj
+1 0 0 1 54 660 Tm (docker compose ps) Tj
+1 0 0 1 54 645 Tm (```) Tj
+1 0 0 1 54 630 Tm () Tj
+1 0 0 1 54 615 Tm (3. Di:) Tj
+1 0 0 1 54 600 Tm (   - "Estos son los servicios de la arquitectura local: base de datos, inicializacion,) Tj
+1 0 0 1 54 585 Tm (post-configuracion y servicio web.") Tj
+1 0 0 1 54 570 Tm (   - "Esto demuestra que estoy usando Docker y Docker Compose para levantar la) Tj
+1 0 0 1 54 555 Tm (aplicacion empresarial.") Tj
+1 0 0 1 54 540 Tm () Tj
+1 0 0 1 54 525 Tm (### Parte C. Mostrar el archivo compose) Tj
+1 0 0 1 54 510 Tm () Tj
+1 0 0 1 54 495 Tm (1. Abre `docker-compose.yml`.) Tj
+1 0 0 1 54 480 Tm (2. Explica brevemente:) Tj
+1 0 0 1 54 465 Tm (   - `db` usa `postgres:15`) Tj
+1 0 0 1 54 450 Tm (   - `odoo-init` instala modulos y crea la base) Tj
+1 0 0 1 54 435 Tm (   - `odoo-post-setup` termina de configurar el restaurante) Tj
+1 0 0 1 54 420 Tm (   - `web` publica Odoo en el puerto `8069`) Tj
+1 0 0 1 54 405 Tm (   - `odoo_pg_pass` se usa como secret local) Tj
+1 0 0 1 54 390 Tm () Tj
+1 0 0 1 54 375 Tm (### Parte D. Abrir Odoo y demostrar login) Tj
+1 0 0 1 54 360 Tm () Tj
+1 0 0 1 54 345 Tm (1. Abre el navegador en:) Tj
+1 0 0 1 54 330 Tm () Tj
+1 0 0 1 54 315 Tm (```text) Tj
+1 0 0 1 54 300 Tm (http://localhost:8069) Tj
+1 0 0 1 54 285 Tm (```) Tj
+1 0 0 1 54 270 Tm () Tj
+1 0 0 1 54 255 Tm (2. Si te pide login, usa:) Tj
+1 0 0 1 54 240 Tm (   - Usuario: `Maintre`) Tj
+1 0 0 1 54 225 Tm (   - Contrasena: `Titocalderon2026$`) Tj
+1 0 0 1 54 210 Tm (3. Di:) Tj
+1 0 0 1 54 195 Tm (   - "Estoy ingresando con el usuario funcional solicitado para la demostracion.") Tj
+1 0 0 1 54 180 Tm () Tj
+1 0 0 1 54 165 Tm (### Parte E. Mostrar el restaurante y el menu) Tj
+1 0 0 1 54 150 Tm () Tj
+1 0 0 1 54 135 Tm (1. En Odoo, abre el menu de aplicaciones.) Tj
+1 0 0 1 54 120 Tm (2. Entra a `Point of Sale`.) Tj
+1 0 0 1 54 105 Tm (3. Abre `Trattoria Toscana`.) Tj
+1 0 0 1 54 90 Tm (4. Muestra que existen los pisos:) Tj
+1 0 0 1 54 75 Tm (   - `Salon Principal`) Tj
+1 0 0 1 54 60 Tm (   - `Patio`) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 10 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 2545 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 795 Tm (5. En el `Salon Principal`, muestra:) Tj
+1 0 0 1 54 780 Tm (   - la distribucion visual del plano) Tj
+1 0 0 1 54 765 Tm (   - las mesas numeradas) Tj
+1 0 0 1 54 750 Tm (6. Luego muestra productos del menu:) Tj
+1 0 0 1 54 735 Tm (   - `Pizza Margherita`) Tj
+1 0 0 1 54 720 Tm (   - `Spaghetti Carbonara`) Tj
+1 0 0 1 54 705 Tm (   - `Lasagna della Casa`) Tj
+1 0 0 1 54 690 Tm (   - `Tiramisu Tradizionale`) Tj
+1 0 0 1 54 675 Tm (   - `Espresso Italiano`) Tj
+1 0 0 1 54 660 Tm (7. Di:) Tj
+1 0 0 1 54 645 Tm (   - "Aqui se observa la configuracion del restaurante italiano y su menu cargado para) Tj
+1 0 0 1 54 630 Tm (PoS.") Tj
+1 0 0 1 54 615 Tm () Tj
+1 0 0 1 54 600 Tm (### Parte F. Mostrar la personalizacion principal) Tj
+1 0 0 1 54 585 Tm () Tj
+1 0 0 1 54 570 Tm (1. Desde `Point of Sale`, entra a `Trattoria Toscana > Lista de espera`.) Tj
+1 0 0 1 54 555 Tm (2. Muestra los registros demo.) Tj
+1 0 0 1 54 540 Tm (3. Explica:) Tj
+1 0 0 1 54 525 Tm (   - estados: espera, llamado, ubicado, cancelado) Tj
+1 0 0 1 54 510 Tm (   - prioridad VIP o familia) Tj
+1 0 0 1 54 495 Tm (   - tiempo estimado de espera) Tj
+1 0 0 1 54 480 Tm (   - responsable y zona preferida) Tj
+1 0 0 1 54 465 Tm (4. Di:) Tj
+1 0 0 1 54 450 Tm (   - "Esta es la extension funcional desarrollada sobre Odoo. No es solo instalacion: es) Tj
+1 0 0 1 54 435 Tm (una mejora real y demostrable.") Tj
+1 0 0 1 54 420 Tm () Tj
+1 0 0 1 54 405 Tm (### Parte G. Verificacion tecnica) Tj
+1 0 0 1 54 390 Tm () Tj
+1 0 0 1 54 375 Tm (1. Vuelve a la terminal.) Tj
+1 0 0 1 54 360 Tm (2. Ejecuta:) Tj
+1 0 0 1 54 345 Tm () Tj
+1 0 0 1 54 330 Tm (```powershell) Tj
+1 0 0 1 54 315 Tm (python .\\scripts\\verify_login.py) Tj
+1 0 0 1 54 300 Tm (```) Tj
+1 0 0 1 54 285 Tm () Tj
+1 0 0 1 54 270 Tm (3. Lee el resultado en pantalla y di:) Tj
+1 0 0 1 54 255 Tm (   - "La verificacion confirma que el usuario autentica correctamente y que la) Tj
+1 0 0 1 54 240 Tm (personalizacion esta disponible.") Tj
+1 0 0 1 54 225 Tm () Tj
+1 0 0 1 54 210 Tm (### Parte H. Documentacion y cierre) Tj
+1 0 0 1 54 195 Tm () Tj
+1 0 0 1 54 180 Tm (1. Abre `README.md`.) Tj
+1 0 0 1 54 165 Tm (2. Muestra que incluye:) Tj
+1 0 0 1 54 150 Tm (   - instalacion) Tj
+1 0 0 1 54 135 Tm (   - ejecucion) Tj
+1 0 0 1 54 120 Tm (   - descripcion del cambio) Tj
+1 0 0 1 54 105 Tm (3. Abre `docs/technical_report.pdf`.) Tj
+1 0 0 1 54 90 Tm (4. Di:) Tj
+1 0 0 1 54 75 Tm (   - "Aqui esta el documento tecnico con la arquitectura, la instalacion y la) Tj
+1 0 0 1 54 60 Tm (personalizacion implementada.") Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 10 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 1352 >>
+stream
+BT
+/F1 11 Tf
+1 0 0 1 54 795 Tm () Tj
+1 0 0 1 54 780 Tm (### Parte I. Repositorio publico) Tj
+1 0 0 1 54 765 Tm () Tj
+1 0 0 1 54 750 Tm (1. Abre el repositorio de GitHub:) Tj
+1 0 0 1 54 735 Tm () Tj
+1 0 0 1 54 720 Tm (```text) Tj
+1 0 0 1 54 705 Tm (https://github.com/javier2002guerra-lab/ERP) Tj
+1 0 0 1 54 690 Tm (```) Tj
+1 0 0 1 54 675 Tm () Tj
+1 0 0 1 54 660 Tm (2. Muestra:) Tj
+1 0 0 1 54 645 Tm (   - `docker-compose.yml`) Tj
+1 0 0 1 54 630 Tm (   - addon personalizado) Tj
+1 0 0 1 54 615 Tm (   - README) Tj
+1 0 0 1 54 600 Tm (   - documentacion) Tj
+1 0 0 1 54 585 Tm (3. Di:) Tj
+1 0 0 1 54 570 Tm (   - "Este es el repositorio publico solicitado para la entrega.") Tj
+1 0 0 1 54 555 Tm () Tj
+1 0 0 1 54 540 Tm (5. Cierre recomendado para leer) Tj
+1 0 0 1 54 525 Tm () Tj
+1 0 0 1 54 510 Tm (En conclusion, esta implementacion cumple con los requerimientos de la tarea porque) Tj
+1 0 0 1 54 495 Tm (instala Odoo localmente con Docker y Docker Compose, ejecuta un ERP real de forma) Tj
+1 0 0 1 54 480 Tm (funcional, incorpora una extension sobre el modulo de restaurante y documenta) Tj
+1 0 0 1 54 465 Tm (tecnicamente la solucion. Ademas, el sistema queda demostrable con un restaurante) Tj
+1 0 0 1 54 450 Tm (italiano configurado, un plano visual del Salon Principal, un menu cargado y una lista) Tj
+1 0 0 1 54 435 Tm (de espera operativa.) Tj
+ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 10 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Type /Pages /Count 4 /Kids [ 3 0 R 5 0 R 7 0 R 9 0 R ] >>
+endobj
+11 0 obj
+<< /Type /Catalog /Pages 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000003403 00000 n 
+0000003530 00000 n 
+0000006057 00000 n 
+0000006184 00000 n 
+0000008781 00000 n 
+0000008908 00000 n 
+0000010312 00000 n 
+0000010439 00000 n 
+0000010517 00000 n 
+trailer
+<< /Size 12 /Root 11 0 R >>
+startxref
+10568
+%%EOF
